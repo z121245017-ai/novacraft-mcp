@@ -1,0 +1,29 @@
+{
+  "name": "novacraft-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server & CLI for NovaCraft x402 API (Base Mainnet USDC micropayments powered by Gemini / Vertex AI).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "novacraft-mcp": "./bin/novacraft-mcp.mjs"
+  },
+  "main": "./src/mcpServer.mjs",
+  "scripts": {
+    "start": "node ./bin/novacraft-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "base",
+    "usdc",
+    "solidity",
+    "security",
+    "veo3",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

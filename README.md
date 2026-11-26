@@ -1,0 +1,40 @@
+# `novacraft-mcp` — Model Context Protocol Server & CLI for NovaCraft x402 API
+
+Zero-dependency stdio **MCP Server** and **CLI** giving Claude Desktop, Cursor, Antigravity, OpenClaw, and autonomous AI agents instant discovery and typed access to **NovaCraft x402 API** on **Base Mainnet (`eip155:8453`)** powered by Google Cloud Run + Vertex AI Gemini:
+
+- `novacraft_catalog` *(free)* — Live `/health` & `/.well-known/x402.json` endpoint catalog
+- `novacraft_solidity_triage` *(\$0.05 USDC)* — Solidity static + Gemini security triage
+- `novacraft_token_risk_brief` *(\$0.02 USDC)* — DEX liquidity + GoPlus honeypot/tax + Gemini risk brief
+- `novacraft_video_storyboard` *(\$0.03 USDC)* — 4-scene Veo 3.1 / Google Flow launch storyboard + music prompt
+
+> Companion repos:
+> - Live x402 API Server: [`z121245017-ai/novacraft-x402-api`](https://github.com/z121245017-ai/novacraft-x402-api) (`https://novacraft-x402-api-981337528602.us-central1.run.app`)
+> - Web3 Veo 3.1 Video Showcase: [`z121245017-ai/novacraft-motion`](https://z121245017-ai.github.io/novacraft-motion/)
+
+## Quick Start (Zero Build Step)
+
+```bash
+# Run directly over stdio for MCP clients
+npx -y github:z121245017-ai/novacraft-mcp
+
+# Or inspect catalog / test live x402 challenge from terminal
+npx -y github:z121245017-ai/novacraft-mcp --cli novacraft_catalog '{}'
+```
+
+## MCP Client Configuration (Claude Desktop / Cursor / Antigravity)
+
+```json
+{
+  "mcpServers": {
+    "novacraft-x402": {
+      "command": "npx",
+      "args": ["-y", "github:z121245017-ai/novacraft-mcp"],
+      "env": {
+        "NOVACRAFT_API_URL": "https://novacraft-x402-api-981337528602.us-central1.run.app"
+      }
+    }
+  }
+}
+```
+
+Pass `NOVACRAFT_X402_PAYMENT` (or the `paymentSignature` tool argument) once signed via your x402 wallet/facilitator to settle Base USDC cleanly to `0x445F7447532d3e9300194E289C7C023A5f3CFc9E`.
