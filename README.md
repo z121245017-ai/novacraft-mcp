@@ -1,5 +1,7 @@
 # `novacraft-mcp` — Model Context Protocol Server & CLI for NovaCraft x402 API
 
+[![z121245017-ai/novacraft-mcp MCP server](https://glama.ai/mcp/servers/z121245017-ai/novacraft-mcp/badges/score.svg)](https://glama.ai/mcp/servers/z121245017-ai/novacraft-mcp)
+
 Zero-dependency stdio **MCP Server** and **CLI** giving Claude Desktop, Cursor, Antigravity, OpenClaw, and autonomous AI agents instant discovery and typed access to **NovaCraft x402 API** on **Base Mainnet (`eip155:8453`)** powered by Google Cloud Run + Vertex AI Gemini:
 
 - `novacraft_catalog` *(free)* — Live `/health` & `/.well-known/x402.json` endpoint catalog
