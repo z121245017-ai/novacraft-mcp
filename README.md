@@ -7,11 +7,27 @@ Zero-dependency stdio **MCP Server** and **CLI** giving Claude Desktop, Cursor, 
 - `novacraft_token_risk_brief` *(\$0.02 USDC)* — DEX liquidity + GoPlus honeypot/tax + Gemini risk brief
 - `novacraft_video_storyboard` *(\$0.03 USDC)* — 4-scene Veo 3.1 / Google Flow launch storyboard + music prompt
 
-> Companion repos:
-> - Live x402 API Server: [`z121245017-ai/novacraft-x402-api`](https://github.com/z121245017-ai/novacraft-x402-api) (`https://novacraft-x402-api-981337528602.us-central1.run.app`)
+> Companion repos & hosted remote MCP:
+> - **Hosted Streamable HTTP `/mcp` Server**: `https://novacraft-x402-api-981337528602.us-central1.run.app/mcp` ([`z121245017-ai/novacraft-x402-api`](https://github.com/z121245017-ai/novacraft-x402-api)) — connect directly without running a local stdio process, or via [`paidmcp/directory#33`](https://github.com/paidmcp/directory/pull/33) (`paidmcp-client`)
 > - Web3 Veo 3.1 Video Showcase: [`z121245017-ai/novacraft-motion`](https://z121245017-ai.github.io/novacraft-motion/)
 
-## Quick Start (Zero Build Step)
+## Hosted Streamable HTTP Option (No Local Process)
+
+Prefer connecting directly to our live remote MCP server over Streamable HTTP instead of stdio? Point your HTTP-capable MCP client (or `paidmcp-client`) to:
+
+```json
+{
+  "mcpServers": {
+    "novacraft-web3-tools": {
+      "url": "https://novacraft-x402-api-981337528602.us-central1.run.app/mcp"
+    }
+  }
+}
+```
+
+See [`paidmcp/directory#33`](https://github.com/paidmcp/directory/pull/33) for managed wallet (`paidmcp-client`) setup and live tool pricing (`solidity_triage` `$0.05`, `token_risk_brief` `$0.02`, `video_storyboard` `$0.03`).
+
+## Quick Start (Local Stdio / Zero Build Step)
 
 ```bash
 # Run directly over stdio for MCP clients
