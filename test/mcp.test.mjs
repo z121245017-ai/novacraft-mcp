@@ -33,6 +33,80 @@ test("JSON-RPC handler initializes and lists all 4 NovaCraft tools", async () =>
       "novacraft_video_storyboard",
     ]
   );
+
+  const promptsRes = await handle({ jsonrpc: "2.0", id: 3, method: "prompts/list" });
+  assert.deepEqual(promptsRes.result, { prompts: [] });
+
+  const resourcesRes = await handle({ jsonrpc: "2.0", id: 4, method: "resources/list" });
+  assert.deepEqual(resourcesRes.result, { resources: [] });
+
+  const templatesRes = await handle({ jsonrpc: "2.0", id: 5, method: "resources/templates/list" });
+  assert.deepEqual(templatesRes.result, { resourceTemplates: [] });
+});
+
+test("zero-env stdio startup answers MCP introspection + Dockerfile/glama.json paths match repo", async () => {
+  const fs = await import("node:fs");
+  const rootDir = path.resolve(__dirname, "..");
+
+  const glama = JSON.parse(fs.readFileSync(path.join(rootDir, "glama.json"), "utf8"));
+  assert.equal(glama.$schema, "https://glama.ai/mcp/schemas/server.json");
+  assert.deepEqual(glama.maintainers, ["z121245017-ai"]);
+
+  const dockerfile = fs.readFileSync(path.join(rootDir, "Dockerfile"), "utf8");
+  assert.match(dockerfile, /^FROM node:22-alpine/m);
+  assert.match(dockerfile, /^USER node/m);
+  for (const rel of ["package.json", "LICENSE", "README.md", "bin/novacraft-mcp.mjs", "src/mcpServer.mjs", "src/client.mjs"]) {
+    assert.equal(fs.existsSync(path.join(rootDir, rel)), true, `Missing ${rel}`);
+  }
+
+  const child = spawn(process.execPath, [BIN_PATH], {
+    env: { PATH: process.env.PATH || "" },
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+
+  let buf = "";
+  const waiters = new Map();
+  child.stdout.on("data", (chunk) => {
+    buf += chunk.toString("utf8");
+    let idx;
+    while ((idx = buf.indexOf("\n")) !== -1) {
+      const line = buf.slice(0, idx).trim();
+      buf = buf.slice(idx + 1);
+      if (!line) continue;
+      const msg = JSON.parse(line);
+      const resolve = waiters.get(msg.id);
+      if (resolve) resolve(msg);
+    }
+  });
+
+  function rpc(id, method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`RPC timeout id=${id} ${method}`)), 5000);
+      waiters.set(id, (msg) => {
+        clearTimeout(timer);
+        resolve(msg);
+      });
+      child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`);
+    });
+  }
+
+  try {
+    const init = await rpc(10, "initialize", { protocolVersion: "2024-11-05" });
+    assert.equal(init.result.serverInfo.name, "novacraft-mcp");
+    assert.ok(init.result.instructions.length > 20);
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`);
+
+    const tools = await rpc(11, "tools/list", {});
+    assert.equal(tools.result.tools.length, 4);
+
+    const prompts = await rpc(12, "prompts/list", {});
+    assert.deepEqual(prompts.result, { prompts: [] });
+
+    const resources = await rpc(13, "resources/list", {});
+    assert.deepEqual(resources.result, { resources: [] });
+  } finally {
+    child.kill();
+  }
 });
 
 test("live stdio MCP process queries Cloud Run /health and /.well-known/x402.json + x402 402 challenge", async () => {

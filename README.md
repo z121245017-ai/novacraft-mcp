@@ -39,6 +39,13 @@ npx -y github:z121245017-ai/novacraft-mcp
 npx -y github:z121245017-ai/novacraft-mcp --cli novacraft_catalog '{}'
 ```
 
+## Docker
+
+```bash
+docker build -t novacraft-mcp .
+docker run -i --rm novacraft-mcp
+```
+
 ## MCP Client Configuration (Claude Desktop / Cursor / Antigravity)
 
 ```json
